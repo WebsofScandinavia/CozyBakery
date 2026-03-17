@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Bakery</title>
+
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">Cozy Bakery</a>
+      <div class="mobile-menu-btn">☰</div>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#menu" class="nav-link">Menu</a></li>
+        <li><a href="#custom-cake" class="nav-link">Custom Cake</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#cart" class="nav-link" id="nav-cart">🛒 Cart (0)</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="page-section">
+      <div class="hero">
+        <img src="hero_cake.jpg" alt="Delicious handmade cake" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="container relative">
+          <div class="hero-content">
+            <h1>Handmade Cakes Baked With Love</h1>
+            <p>Freshly baked custom cakes, cupcakes, and desserts for birthdays, celebrations, and sweet cravings.</p>
+            <div class="hero-buttons">
+              <a href="#menu" class="btn btn-primary">View Cakes</a>
+              <a href="#custom-cake" class="btn btn-secondary">Order a Custom Cake</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mt-4">
+        <!-- Featured Cakes -->
+        <h2 class="section-title">Featured Cakes</h2>
+        <div class="product-grid" id="featured-grid">
+          <!-- Will be populated by JS -->
+        </div>
+
+        <!-- Cake of the Week -->
+        <div class="weekly-cake">
+          <div class="weekly-info">
+            <span class="weekly-tag">Cake of the Week</span>
+            <h2 class="mb-2">Raspberry Chocolate Dream</h2>
+            <p class="mb-4">Rich dark chocolate sponge layered with fresh raspberry compote and silky chocolate ganache.
+            </p>
+            <div class="card-price mb-4">$55.00</div>
+            <a href="#cart" class="btn btn-primary" onclick="presetOrder('Raspberry Chocolate Dream')">Order Now</a>
+          </div>
+          <img src="weekly-cake.jpg" alt="Raspberry Chocolate Dream" class="weekly-img" id="img-weekly">
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="page-section container">
+      <h2 class="section-title">Menu</h2>
+
+      <div class="menu-nav">
+        <button class="menu-filter active" data-filter="all">All</button>
+        <button class="menu-filter" data-filter="cakes">Cakes</button>
+        <button class="menu-filter" data-filter="cupcakes">Cupcakes</button>
+        <button class="menu-filter" data-filter="treats">Sweet Treats</button>
+      </div>
+
+      <div class="product-grid" id="menu-grid">
+        <!-- Will be populated by JS -->
+      </div>
+    </section>
+
+    <!-- Custom Cake Builder Section -->
+    <section id="custom-cake" class="page-section container">
+      <h2 class="section-title">Build Your Custom Cake</h2>
+      <p class="text-center mb-4">Design the perfect cake for your special occasion. Fill out the details below and
+        we'll get back to you with a quote!</p>
+
+      <div class="form-container">
+        <form id="customCakeForm">
+          <div class="form-group">
+            <label for="cakeFlavor">Cake Flavor</label>
+            <select id="cakeFlavor" name="cakeFlavor" required>
+              <option value="">Select a flavor</option>
+              <option value="Chocolate">Chocolate</option>
+              <option value="Vanilla">Vanilla</option>
+              <option value="Red Velvet">Red Velvet</option>
+              <option value="Lemon">Lemon</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cakeFilling">Filling</label>
+            <select id="cakeFilling" name="cakeFilling" required>
+              <option value="">Select a filling</option>
+              <option value="Chocolate cream">Chocolate cream</option>
+              <option value="Strawberry jam">Strawberry jam</option>
+              <option value="Vanilla cream">Vanilla cream</option>
+              <option value="Nutella">Nutella</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cakeFrosting">Frosting</label>
+            <select id="cakeFrosting" name="cakeFrosting" required>
+              <option value="">Select frosting</option>
+              <option value="Buttercream">Buttercream</option>
+              <option value="Chocolate ganache">Chocolate ganache</option>
+              <option value="Cream cheese">Cream cheese</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Decorations (Select all that apply)</label>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
+              <label style="font-weight: normal;"><input type="checkbox" name="decorations" value="Sprinkles">
+                Sprinkles</label>
+              <label style="font-weight: normal;"><input type="checkbox" name="decorations" value="Fruit"> Fresh
+                Fruit</label>
+              <label style="font-weight: normal;"><input type="checkbox" name="decorations" value="Custom Design">
+                Custom Design</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="specialMessage">Birthday / Special Message (Optional)</label>
+            <input type="text" id="specialMessage" name="specialMessage" placeholder="e.g. Happy 10th Birthday Emma!">
+          </div>
+
+          <div class="form-group">
+            <button type="button" class="btn btn-primary" style="width: 100%;"
+              onclick="proceedToCartWithCustomCake()">Add to Cart & View Order</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+
+
+    <!-- About Section -->
+    <section id="about" class="page-section container">
+      <h2 class="section-title">About the Baker</h2>
+      <div style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem; line-height: 1.8;">
+        <div>
+          <h3 class="mb-2">Hi! I’m the baker behind the cakes.</h3>
+          <p class="mb-2">I started baking for friends and family and turned my passion into a small cake studio where
+            every cake is handmade with care.</p>
+          <p class="mb-2">We believe in using only the freshest, highest-quality ingredients. Genuine butter, fresh
+            fruit purees, and rich chocolate make a difference you can taste.</p>
+          <p>Whether it's a small box of cookies or an extravagant wedding cake, I aim to bring a little extra sweetness
+            and joy to your special moments.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cart & Order Section -->
+    <section id="cart" class="page-section container">
+      <h2 class="section-title">Order Request Cart</h2>
+      <div style="max-width: 800px; margin: 0 auto;">
+
+        <div class="form-container" style="padding: 2rem;">
+          <h3 class="mb-2" style="font-family: var(--font-body); color: var(--color-brown);">Send Order Request</h3>
+          <form id="orderForm">
+            <!-- Web3Forms details handled in JS -->
+            <div id="cart-summary" style="margin-bottom: 2rem; border-bottom: 1px solid #E0D5C1; padding-bottom: 1rem;">
+              <!-- Cart items will be loaded here via JS -->
+              <p>Your cart is empty.</p>
+            </div>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+            <div class="form-group">
+              <label for="orderNotes">Order Notes / Special Requests (Optional)</label>
+              <textarea id="orderNotes" name="orderNotes" rows="3"
+                placeholder="Any allergies or specific collection times?"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="pickupDate">Pickup Date</label>
+              <input type="date" id="pickupDate" name="pickupDate" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn">Submit Order</button>
+            <div id="formStatus" style="margin-top: 1rem; text-align: center; font-weight: 500;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Cozy Bakery</h2>
+          <p>Fresh cakes made with love.</p>
+        </div>
+        <div class="footer-links">
+          <h3>Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#custom-cake">Custom Cake Builder</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <p style="color: #D4C5B9; margin-bottom: 0.5rem;">📍 123 Sweet Avenue, Cake Town</p>
+          <p style="color: #D4C5B9; margin-bottom: 0.5rem;">✉️ hello@cozybakery.com</p>
+          <p style="color: #D4C5B9; margin-bottom: 1.5rem;">⏰ Tue-Fri 10am-6pm, Sat 9am-4pm</p>
+          <div style="display: flex; gap: 1rem;">
+            <a href="#"
+              style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--color-cream);">IG</a>
+            <a href="#"
+              style="background: rgba(255,255,255,0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--color-cream);">FB</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span id="year"></span> Cozy Bakery. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
